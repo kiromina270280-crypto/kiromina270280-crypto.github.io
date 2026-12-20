@@ -1,0 +1,1911 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090D" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="WOB K2007" />
+  <meta name="description" content="مركز القيادة الشخصي لكيرو: ألمانيا 2028 · Ausbildung IT · Full-Stack & Back-End · الألماني · منع التشتت" />
+  <title>مشوار ألمانيا | WOB · K 2007</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="icon-192.png" />
+  <link rel="apple-touch-icon" href="icon-192.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=JetBrains+Mono:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #07090D;
+      --bg-elev: #0E131B;
+      --card: #121822;
+      --card-2: #171F2C;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hi: rgba(56, 189, 248, 0.35);
+      --text: #F1F5F9;
+      --muted: #94A3B8;
+      --dim: #64748B;
+      --blue: #38BDF8;
+      --vw: #2563EB;
+      --emerald: #10B981;
+      --amber: #F59E0B;
+      --rs: #E11D48;
+      --rs-soft: rgba(225, 29, 72, 0.16);
+      --radius: 18px;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --font: 'Cairo', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      --mono: 'JetBrains Mono', ui-monospace, 'Cascadia Mono', monospace;
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100%;
+      overflow-x: hidden;
+      background-image:
+        radial-gradient(ellipse 80% 45% at 50% -10%, rgba(37, 99, 235, 0.18), transparent 60%),
+        radial-gradient(ellipse 50% 35% at 95% 95%, rgba(16, 185, 129, 0.08), transparent 60%);
+    }
+
+    .app-shell {
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100dvh;
+      padding: calc(12px + var(--safe-top)) 14px calc(92px + var(--safe-bottom));
+      position: relative;
+    }
+
+    /* Top Cockpit Header */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: rgba(14, 19, 27, 0.88);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      position: sticky;
+      top: calc(8px + var(--safe-top));
+      z-index: 40;
+      margin-bottom: 14px;
+    }
+
+    .plate {
+      display: inline-flex;
+      align-items: stretch;
+      direction: ltr;
+      background: #F8FAFC;
+      color: #0B1120;
+      border-radius: 6px;
+      overflow: hidden;
+      border: 1.5px solid #CBD5E1;
+      font-family: var(--mono);
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.6px;
+      box-shadow: 0 2px 10px rgba(56, 189, 248, 0.22);
+      flex-shrink: 0;
+    }
+    .plate-eu {
+      background: #1D4ED8;
+      color: #FFFFFF;
+      padding: 3px 5px;
+      font-size: 9px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      line-height: 1;
+    }
+    .plate-num {
+      padding: 4px 8px;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .plate-dot {
+      width: 5px; height: 5px; border-radius: 50%; background: #E11D48; display: inline-block;
+    }
+
+    .top-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .icon-btn {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+      width: 36px; height: 36px;
+      border-radius: 11px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 15px;
+      transition: transform 0.12s ease, border-color 0.15s ease;
+    }
+    .icon-btn:active { transform: scale(0.93); }
+    .streak-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+      color: #FCD34D;
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    /* Install Banner */
+    .install-bar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, 0.25), rgba(56, 189, 248, 0.12));
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      padding: 10px 12px;
+      border-radius: 14px;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+    .install-bar.show { display: flex; }
+
+    /* Views */
+    .view { display: none; animation: fadeIn 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Cards */
+    .card {
+      background: linear-gradient(180deg, rgba(20, 27, 38, 0.96), rgba(13, 18, 26, 0.98));
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 12px;
+      position: relative;
+      overflow: hidden;
+    }
+    .card-glow {
+      border-color: var(--border-hi);
+      box-shadow: 0 8px 30px rgba(37, 99, 235, 0.12);
+    }
+    .card-rs {
+      border-color: rgba(225, 29, 72, 0.38);
+      background: linear-gradient(145deg, rgba(225, 29, 72, 0.12), rgba(13, 18, 26, 0.98) 65%);
+    }
+    .card-emerald {
+      border-color: rgba(16, 185, 129, 0.35);
+      background: linear-gradient(145deg, rgba(16, 185, 129, 0.1), rgba(13, 18, 26, 0.98) 65%);
+    }
+    .card-amber {
+      border-color: rgba(245, 158, 11, 0.35);
+      background: linear-gradient(145deg, rgba(245, 158, 11, 0.08), rgba(13, 18, 26, 0.98) 65%);
+    }
+
+    .lightbar {
+      height: 2.5px;
+      width: 100%;
+      background: linear-gradient(90deg, transparent, var(--blue), #FFFFFF, var(--blue), transparent);
+      position: absolute;
+      top: 0; left: 0;
+      opacity: 0.75;
+    }
+    .de-stripe {
+      height: 3px;
+      width: 100%;
+      background: linear-gradient(90deg, #111827 33.3%, #E11D48 33.3% 66.6%, #FACC15 66.6%);
+      position: absolute;
+      top: 0; left: 0;
+    }
+
+    h2.sec-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0 0 4px;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+    .sec-sub {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin: 0 0 12px;
+      line-height: 1.55;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .badge-blue { background: rgba(56, 189, 248, 0.14); color: #7DD3FC; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .badge-green { background: rgba(16, 185, 129, 0.14); color: #6EE7B7; border: 1px solid rgba(16, 185, 129, 0.3); }
+    .badge-amber { background: rgba(245, 158, 11, 0.14); color: #FCD34D; border: 1px solid rgba(245, 158, 11, 0.3); }
+    .badge-rs { background: rgba(225, 29, 72, 0.16); color: #FDA4AF; border: 1px solid rgba(225, 29, 72, 0.35); }
+    .badge-dim { background: rgba(148, 163, 184, 0.12); color: #CBD5E1; border: 1px solid rgba(148, 163, 184, 0.2); }
+
+    /* Hero Greeting & Countdown */
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .hero-title { font-size: 20px; font-weight: 900; margin: 4px 0 2px; line-height: 1.3; }
+    .hero-quote {
+      font-size: 13px;
+      color: #CBD5E1;
+      margin: 8px 0 12px;
+      padding: 9px 12px;
+      border-right: 3px solid var(--blue);
+      background: rgba(56, 189, 248, 0.06);
+      border-radius: 10px 4px 4px 10px;
+      line-height: 1.6;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .kpi {
+      background: rgba(7, 9, 13, 0.65);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 9px 8px;
+      text-align: center;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 19px;
+      font-weight: 700;
+      color: #FFFFFF;
+      line-height: 1.2;
+    }
+    .kpi-val.blue { color: var(--blue); }
+    .kpi-val.green { color: var(--emerald); }
+    .kpi-val.amber { color: var(--amber); }
+    .kpi-lbl { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+    /* Target Companies Marquee Pills */
+    .fleet-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .oem-chip {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #E2E8F0;
+      direction: ltr;
+    }
+    .oem-chip.primary {
+      background: rgba(37, 99, 235, 0.16);
+      border-color: rgba(56, 189, 248, 0.35);
+      color: #BAE6FD;
+    }
+
+    /* Emergency SOS Button */
+    .sos-btn {
+      width: 100%;
+      border: 1px solid rgba(244, 63, 94, 0.6);
+      background: linear-gradient(135deg, #E11D48, #9F1239);
+      color: #FFFFFF;
+      font-family: var(--font);
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px 16px;
+      border-radius: 15px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 24px rgba(225, 29, 72, 0.32);
+      transition: transform 0.12s ease;
+      margin-bottom: 12px;
+    }
+    .sos-btn:active { transform: scale(0.97); }
+
+    /* Buttons */
+    .btn {
+      font-family: var(--font);
+      font-weight: 700;
+      font-size: 13px;
+      border-radius: 11px;
+      padding: 9px 14px;
+      border: 1px solid var(--border);
+      background: var(--card-2);
+      color: var(--text);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-primary {
+      background: linear-gradient(135deg, #2563EB, #0284C7);
+      border-color: rgba(56, 189, 248, 0.5);
+      color: #FFF;
+    }
+    .btn-green {
+      background: rgba(16, 185, 129, 0.2);
+      border-color: rgba(16, 185, 129, 0.5);
+      color: #6EE7B7;
+    }
+    .btn-amber {
+      background: rgba(245, 158, 11, 0.18);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #FCD34D;
+    }
+    .btn-danger {
+      background: rgba(225, 29, 72, 0.16);
+      border-color: rgba(225, 29, 72, 0.4);
+      color: #FDA4AF;
+    }
+    .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 9px; }
+    .btn-block { width: 100%; }
+
+    /* Inputs */
+    .input, .select, .textarea {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 13.5px;
+      color: var(--text);
+      background: #090D14;
+      border: 1px solid var(--border);
+      border-radius: 11px;
+      padding: 10px 12px;
+      outline: none;
+    }
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--blue);
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.15);
+    }
+    .input-row {
+      display: flex;
+      gap: 7px;
+      margin-bottom: 10px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 10px;
+    }
+    .cat-pill {
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+      background: #0B1018;
+      color: var(--muted);
+      cursor: pointer;
+      font-family: var(--font);
+    }
+    .cat-pill.active {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: var(--blue);
+      color: #E0F2FE;
+    }
+
+    /* Progress Bar */
+    .progress-wrap {
+      background: rgba(255, 255, 255, 0.06);
+      border-radius: 999px;
+      height: 8px;
+      overflow: hidden;
+      margin: 8px 0 4px;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--vw), var(--blue), var(--emerald));
+      transition: width 0.35s ease;
+    }
+    .progress-fill.green { background: linear-gradient(90deg, #059669, #34D399); }
+    .progress-fill.amber { background: linear-gradient(90deg, #D97706, #FBBF24); }
+    .progress-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    /* Task Items */
+    .task-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      background: rgba(7, 9, 13, 0.6);
+      border: 1px solid var(--border);
+      margin-bottom: 8px;
+      transition: opacity 0.2s ease, border-color 0.2s ease;
+    }
+    .task-item.done {
+      opacity: 0.58;
+      border-color: rgba(16, 185, 129, 0.25);
+    }
+    .chk {
+      width: 22px; height: 22px;
+      border-radius: 7px;
+      border: 2px solid var(--dim);
+      background: transparent;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      color: #07130E;
+      font-size: 13px;
+      font-weight: 900;
+    }
+    .chk.checked {
+      background: var(--emerald);
+      border-color: var(--emerald);
+    }
+    .task-body { flex: 1; min-width: 0; }
+    .task-text { font-size: 13.5px; font-weight: 700; word-break: break-word; }
+    .task-item.done .task-text { text-decoration: line-through; color: var(--muted); }
+    .task-meta { display: flex; align-items: center; gap: 6px; margin-top: 3px; font-size: 11px; color: var(--muted); }
+    .del-btn {
+      background: none; border: none; color: var(--dim); cursor: pointer;
+      font-size: 15px; padding: 4px;
+    }
+
+    /* Timer */
+    .timer-display {
+      font-family: var(--mono);
+      font-size: 50px;
+      font-weight: 700;
+      text-align: center;
+      letter-spacing: 2px;
+      margin: 6px 0 2px;
+      color: #FFFFFF;
+      text-shadow: 0 0 26px rgba(56, 189, 248, 0.35);
+    }
+    .timer-label {
+      text-align: center;
+      font-size: 12.5px;
+      color: var(--blue);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    .timer-controls {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    /* Coursera Roadmap Steps */
+    .step-card {
+      border-radius: 14px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      background: rgba(7, 9, 13, 0.55);
+      margin-bottom: 9px;
+      position: relative;
+    }
+    .step-card.active-step {
+      border-color: var(--blue);
+      background: linear-gradient(145deg, rgba(37, 99, 235, 0.16), rgba(7, 9, 13, 0.9));
+      box-shadow: 0 0 20px rgba(56, 189, 248, 0.14);
+    }
+    .step-card.done-step {
+      border-color: rgba(16, 185, 129, 0.35);
+      opacity: 0.78;
+    }
+    .step-card.locked-step {
+      opacity: 0.58;
+      border-style: dashed;
+    }
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .step-num {
+      font-family: var(--mono);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--blue);
+    }
+    .step-title { font-size: 14px; font-weight: 800; margin: 2px 0; }
+    .step-desc { font-size: 12px; color: var(--muted); line-height: 1.5; margin: 4px 0 0; }
+    .step-sub-list {
+      margin: 8px 0 0;
+      padding: 0 18px 0 0;
+      font-size: 12px;
+      color: #CBD5E1;
+      line-height: 1.65;
+    }
+    .backend-core {
+      margin-top: 8px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      font-size: 12px;
+    }
+
+    /* Timeline */
+    .tl-item {
+      position: relative;
+      padding-right: 22px;
+      padding-bottom: 14px;
+      border-right: 2px solid rgba(56, 189, 248, 0.25);
+      margin-right: 6px;
+    }
+    .tl-item:last-child { border-right-color: transparent; padding-bottom: 0; }
+    .tl-dot {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: var(--blue);
+      border: 2px solid var(--bg);
+      position: absolute;
+      right: -7px; top: 3px;
+    }
+    .tl-dot.active { background: var(--emerald); box-shadow: 0 0 10px var(--emerald); }
+    .tl-dot.goal { background: var(--rs); box-shadow: 0 0 10px var(--rs); }
+
+    /* Chat coach */
+    .chat-box {
+      max-height: 310px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 8px 2px;
+    }
+    .msg {
+      padding: 10px 12px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.6;
+      max-width: 90%;
+      white-space: pre-line;
+    }
+    .msg.bot {
+      align-self: flex-start;
+      background: #172132;
+      border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #E2E8F0;
+      border-bottom-right-radius: 4px;
+    }
+    .msg.user {
+      align-self: flex-end;
+      background: linear-gradient(135deg, #2563EB, #1D4ED8);
+      color: #FFF;
+      border-bottom-left-radius: 4px;
+    }
+
+    /* Bottom Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 520px;
+      background: rgba(10, 14, 21, 0.94);
+      backdrop-filter: blur(18px);
+      border-top: 1px solid var(--border);
+      padding: 7px 6px calc(8px + var(--safe-bottom));
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+      z-index: 50;
+    }
+    .nav-btn {
+      background: transparent;
+      border: none;
+      color: var(--dim);
+      font-family: var(--font);
+      font-size: 10.5px;
+      font-weight: 700;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      padding: 5px 2px;
+      border-radius: 11px;
+      cursor: pointer;
+    }
+    .nav-btn .ico { font-size: 18px; line-height: 1.1; }
+    .nav-btn.active {
+      color: var(--blue);
+      background: rgba(56, 189, 248, 0.1);
+    }
+
+    /* Modals */
+    .modal-bg {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(3, 5, 9, 0.84);
+      backdrop-filter: blur(8px);
+      z-index: 100;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal-sheet {
+      width: 100%;
+      max-width: 496px;
+      max-height: 88dvh;
+      overflow-y: auto;
+      background: #0F1520;
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 18px 16px calc(18px + var(--safe-bottom));
+      animation: slideUp 0.22s ease;
+    }
+    @keyframes slideUp {
+      from { transform: translateY(30px); opacity: 0; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .breath-ring {
+      width: 108px; height: 108px;
+      border-radius: 50%;
+      margin: 12px auto;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.28), rgba(37, 99, 235, 0.06));
+      border: 2px solid var(--blue);
+      animation: breath 8s ease-in-out infinite;
+    }
+    @keyframes breath {
+      0%, 100% { transform: scale(0.86); opacity: 0.78; }
+      50% { transform: scale(1.12); opacity: 1; }
+    }
+
+    .toast {
+      position: fixed;
+      top: calc(68px + var(--safe-top));
+      left: 50%;
+      transform: translateX(-50%) translateY(-12px);
+      background: #0F172A;
+      color: #F8FAFC;
+      border: 1px solid rgba(56, 189, 248, 0.45);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 700;
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.45);
+    }
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+    .divider { height: 1px; background: var(--border); margin: 12px 0; }
+    .row-between { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .german-word {
+      background: rgba(7, 9, 13, 0.6);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .de-text { font-family: var(--mono); direction: ltr; font-weight: 700; color: #BAE6FD; font-size: 13.5px; }
+    .toggle-row {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
+      padding: 8px 0; font-size: 13px;
+    }
+  </style>
+</head>
+<body>
+  <div id="toast" class="toast">تم الحفظ ✓</div>
+
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="plate" aria-label="WOB K 2007">
+        <div class="plate-eu">D</div>
+        <div class="plate-num">WOB <span class="plate-dot"></span> K 2007</div>
+      </div>
+      <div class="top-right">
+        <div class="streak-pill" title="أيام الالتزام المتتالية">🔥 <span id="streakNum">1</span> يوم</div>
+        <button class="icon-btn" id="btnSettings" title="الإعدادات والنسخ الاحتياطي">⚙️</button>
+      </div>
+    </header>
+
+    <!-- PWA Install Bar (shows on Chrome HTTPS when installable) -->
+    <div id="installBar" class="install-bar">
+      <div>
+        <strong>📲 ثبّت التطبيق على Oppo A3</strong>
+        <div style="font-size:11.5px;color:#BAE6FD;">افتحه من الشاشة الرئيسية بدون شريط المتصفح</div>
+      </div>
+      <button class="btn btn-primary btn-sm" id="btnInstall">تثبيت</button>
+    </div>
+
+    <!-- ============ VIEW 1: COCKPIT (HOME) ============ -->
+    <section id="view-home" class="view active">
+      <div class="card card-glow">
+        <div class="lightbar"></div>
+        <div class="hero-top">
+          <div>
+            <span class="badge badge-blue">🎯 الهدف النهائي · ألمانيا 2028</span>
+            <h1 class="hero-title">أهلاً يا كيرو 👊</h1>
+            <div style="font-size:12.5px;color:var(--muted);">Ausbildung: Fachinformatiker (Anwendungsentwicklung) · IT & CS</div>
+          </div>
+          <span class="badge badge-green" id="germanLvlBadge">DE · A1→B1</span>
+        </div>
+
+        <div class="hero-quote" id="heroQuote">
+          «المشتت بيدوّر على الكورس الخامس، والمهندس اللي رايح فولفسبورج بيخلص خطوة واحدة النهاردة.»
+        </div>
+
+        <div class="countdown-grid">
+          <div class="kpi">
+            <div class="kpi-val blue" id="cdDays">--</div>
+            <div class="kpi-lbl">يوم على 2028</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val green" id="todayPct">0%</div>
+            <div class="kpi-lbl">إنجاز النهاردة</div>
+          </div>
+          <div class="kpi">
+            <div class="kpi-val amber" id="focusMinsTotal">0</div>
+            <div class="kpi-lbl">دقيقة تركيز</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Distraction SOS -->
+      <button class="sos-btn" id="btnSOS">
+        🚨 حاسس إني مشتت! — أعد تشغيل التركيز الآن
+      </button>
+
+      <!-- Active Single Step Spotlight (Anti-Distraction!) -->
+      <div class="card card-emerald" id="spotlightCard">
+        <div class="row-between" style="margin-bottom:6px;">
+          <span class="badge badge-green">🔒 خطوتك الوحيدة النشطة الآن</span>
+          <button class="btn btn-sm" onclick="switchTab('roadmap')">الخريطة ←</button>
+        </div>
+        <div style="font-size:15px;font-weight:800;" id="spotlightTitle">جاري التحميل...</div>
+        <div style="font-size:12px;color:var(--muted);margin:4px 0 10px;" id="spotlightSub"></div>
+        <div style="display:flex;gap:8px;">
+          <button class="btn btn-primary btn-sm" style="flex:1;" onclick="launchQuickFocus(25, 'برمجة — خطوتك الحالية')">⏱️ ابدأ 25 دقيقة عليها</button>
+          <button class="btn btn-green btn-sm" id="btnCompleteSpot">خلصتها ✓</button>
+        </div>
+      </div>
+
+      <!-- Target Companies Fleet -->
+      <div class="card">
+        <div class="de-stripe"></div>
+        <h2 class="sec-title">🏭 شركات الهدف النهائي</h2>
+        <p class="sec-sub" style="margin-bottom:6px;">كل سطر كود، وكل كلمة ألماني بتحفظها النهاردة هي تذكرتك لواحدة من دول:</p>
+        <div class="fleet-grid">
+          <span class="oem-chip primary">Volkswagen Group</span>
+          <span class="oem-chip primary">Audi</span>
+          <span class="oem-chip primary">Škoda</span>
+          <span class="oem-chip primary">Opel</span>
+          <span class="oem-chip">Bosch</span>
+          <span class="oem-chip">Siemens</span>
+          <span class="oem-chip">Continental</span>
+          <span class="oem-chip">Porsche</span>
+          <span class="oem-chip">CARIAD</span>
+        </div>
+      </div>
+
+      <!-- Mini Focus Timer Quick Launch -->
+      <div class="card">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title">⏱️ جلسة تركيز سريعة</h2>
+            <div style="font-size:12px;color:var(--muted);">مبدأ البومودورو: 25/5 · 50/10 · أو 10 دقايق كسر تسويف</div>
+          </div>
+          <span class="badge badge-blue" id="miniTimerStatus">جاهز</span>
+        </div>
+        <div class="timer-display" id="timerDisplay">25:00</div>
+        <div class="timer-label" id="timerLabel">جاهز للتركيز العميق</div>
+        <div class="pill-row" style="justify-content:center;">
+          <button class="cat-pill" onclick="setTimerMode(10, 'كسر التسويف · 10 دقايق')">10 د</button>
+          <button class="cat-pill active" onclick="setTimerMode(25, 'بومودورو كلاسيك · 25 د')">25 د</button>
+          <button class="cat-pill" onclick="setTimerMode(50, 'ديب وورك · 50 د')">50 د</button>
+          <button class="cat-pill" onclick="setTimerMode(5, 'استراحة سريعة · 5 د')">راحة 5 د</button>
+        </div>
+        <div class="timer-controls">
+          <button class="btn btn-primary" id="btnTimerToggle" style="min-width:130px;">▶️ ابدأ</button>
+          <button class="btn" id="btnTimerReset">🔄 إعادة</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW 2: DAILY TASKS + BRAIN DUMP ============ -->
+    <section id="view-tasks" class="view">
+      <div class="card card-glow">
+        <div class="row-between">
+          <h2 class="sec-title">✅ مهام اليوم (قاعدة الـ 3)</h2>
+          <span class="badge badge-green" id="tasksCounter">0 / 0</span>
+        </div>
+        <p class="sec-sub">متكتبش 15 مهمة عشان متتشتتش. ركّز على أهم 3 بس (ألماني + برمجة + جامعة/حياة).</p>
+
+        <div class="progress-wrap"><div class="progress-fill green" id="tasksBar" style="width:0%"></div></div>
+
+        <div class="divider"></div>
+
+        <div class="pill-row" id="taskCatPills">
+          <button class="cat-pill active" data-cat="ألماني">🇩🇪 ألماني</button>
+          <button class="cat-pill" data-cat="برمجة">💻 برمجة</button>
+          <button class="cat-pill" data-cat="جامعة">🎓 جامعة</button>
+          <button class="cat-pill" data-cat="شخصي">⚡ شخصي</button>
+        </div>
+        <div class="input-row">
+          <input type="text" class="input" id="taskInput" placeholder="اكتب مهمة واحدة واضحة ومحددة..." />
+          <button class="btn btn-primary" id="btnAddTask">+ أضف</button>
+        </div>
+
+        <div id="tasksList"></div>
+
+        <div class="row-between" style="margin-top:8px;">
+          <button class="btn btn-sm" id="btnSeedToday">⚡ اقترح لي 3 مهام مثالية</button>
+          <button class="btn btn-danger btn-sm" id="btnClearDone">مسح المكتمل</button>
+        </div>
+      </div>
+
+      <!-- Brain Dump / Anti-Distraction Parking Lot -->
+      <div class="card card-amber">
+        <h2 class="sec-title">🧠 جراج الأفكار (ممنوع تتشتت بيها دلوقتي)</h2>
+        <p class="sec-sub">أي فكرة طارت في دماغك وانت بتذاكر ("أبدأ كورس تاني؟"، "أشوف عربية؟"، "مشروع جديد؟") — اركنها هنا في ثانيتين وارجع فوراً للي في إيدك!</p>
+        <div class="input-row">
+          <input type="text" class="input" id="ideaInput" placeholder="اركن الفكرة هنا وكمّل مذاكرة..." />
+          <button class="btn btn-amber" id="btnAddIdea">🅿️ اركن</button>
+        </div>
+        <div id="ideasList"></div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW 3: COURSERA ROADMAPS (ANTI-DISTRACTION) ============ -->
+    <section id="view-roadmap" class="view">
+      <div class="card card-glow">
+        <div class="lightbar"></div>
+        <div class="row-between">
+          <h2 class="sec-title">🧭 خرائط Coursera المضادة للتشتت</h2>
+          <span class="badge badge-blue" id="rmProgressBadge">0%</span>
+        </div>
+        <p class="sec-sub">
+          <strong>القاعدة الذهبية:</strong> الـ <strong>Back-End</strong> هو قلب مسار الـ <strong>Full-Stack</strong> (مش كورس منفصل تتوه فيه!). خطوة <strong>واحدة فقط</strong> مفتوحة ليك، ومسار <strong>AI Automation</strong> مقفول لحماية تركيزك لحد ما تقوّي الأساس.
+        </p>
+        <div class="progress-wrap"><div class="progress-fill" id="rmBar" style="width:0%"></div></div>
+        <div class="toggle-row" style="margin-top:6px;">
+          <span style="font-size:12px;color:var(--muted);">🛡️ وضع قفل التشتت (إخفاء تفاصيل الخطوات المستقبلية)</span>
+          <input type="checkbox" id="chkAntiDistract" checked style="width:18px;height:18px;accent-color:var(--blue);" />
+        </div>
+      </div>
+
+      <!-- Track A: Full-Stack (Back-End Inside!) -->
+      <div class="card">
+        <div class="row-between" style="margin-bottom:8px;">
+          <h2 class="sec-title">🛠️ المسار الأول (نشط): Full-Stack</h2>
+          <span class="badge badge-green">Back-End جواه</span>
+        </div>
+        <div id="fullStackSteps"></div>
+      </div>
+
+      <!-- Track B: AI Automation (LOCKED by default) -->
+      <div class="card card-amber" id="aiTrackCard">
+        <div class="row-between" style="margin-bottom:6px;">
+          <h2 class="sec-title">🤖 المسار الثاني: AI Automation</h2>
+          <span class="badge badge-amber" id="aiLockBadge">🔒 مقفول للحماية</span>
+        </div>
+        <p class="sec-sub" id="aiLockDesc">
+          مسار قوي جداً للشركات في ألمانيا والإمارات، بس لو فتحته قبل ما تخلص <strong>أساسيات Python + Back-End</strong> هتتشتت جامد! يفتح تلقائي بعد إتمام الخطوة 4 في Full-Stack.
+        </p>
+        <div id="aiStepsContainer"></div>
+        <button class="btn btn-amber btn-sm btn-block" id="btnToggleAiLock" style="margin-top:8px;">
+          🔓 فتح يدوي مؤقت (متأكد إني مش بتشتت)
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ VIEW 4: GERMAN LANGUAGE HUB ============ -->
+    <section id="view-german" class="view">
+      <div class="card card-glow">
+        <div class="de-stripe"></div>
+        <div class="row-between">
+          <h2 class="sec-title">🇩🇪 مركز اللغة الألمانية</h2>
+          <span class="badge badge-blue" id="deLevelPill">A1</span>
+        </div>
+        <p class="sec-sub">الألماني هو مفتاح القبول في VW وAudi وŠkoda وOpel وBosch وSiemens وContinental. حدّد مستواك الحالي وعادة يومك:</p>
+
+        <div class="pill-row" id="deLevels">
+          <button class="cat-pill active" data-lvl="A1">A1</button>
+          <button class="cat-pill" data-lvl="A2">A2</button>
+          <button class="cat-pill" data-lvl="B1">B1</button>
+          <button class="cat-pill" data-lvl="B2">B2</button>
+          <button class="cat-pill" data-lvl="C1">C1</button>
+        </div>
+
+        <div class="divider"></div>
+        <div style="font-size:13px;font-weight:800;margin-bottom:8px;">روتين اليوم (بسيط ومستمر):</div>
+        <div id="deHabitsList"></div>
+        <div class="progress-wrap"><div class="progress-fill green" id="deHabitsBar" style="width:0%"></div></div>
+        <div class="progress-meta">
+          <span id="deHabitsMeta">0 / 4 مهام اليوم</span>
+          <button class="btn btn-sm" style="padding:3px 9px;" id="btnResetDeHabits">يوم جديد</button>
+        </div>
+      </div>
+
+      <!-- German Mini-Pronunciation & IT Phrases -->
+      <div class="card">
+        <div class="row-between" style="margin-bottom:6px;">
+          <h2 class="sec-title">🗣️ جمل ومصطلحات IT وAusbildung</h2>
+          <button class="btn btn-primary btn-sm" onclick="launchQuickFocus(20, 'ألماني — Shadowing ونطق')">⏱️ 20 د نطق</button>
+        </div>
+        <p class="sec-sub">اضغط 🔊 عشان تسمع النطق (يستخدم محرك نطق المتصفح لو اللغة الألمانية متوفرة على جهازك):</p>
+        <div id="deVocabList"></div>
+      </div>
+    </section>
+
+    <!-- ============ VIEW 5: COACH "GIMI" + 2028 ROADMAP ============ -->
+    <section id="view-coach" class="view">
+      <!-- Local Smart Coach -->
+      <div class="card card-glow">
+        <div class="row-between">
+          <div>
+            <h2 class="sec-title">🤖 جيمي — مدرّبك الشخصي</h2>
+            <div style="font-size:11.5px;color:var(--muted);">يقرأ مهامك وخطوتك الحالية فوراً (يعمل بدون إنترنت وبدون مفتاح API)</div>
+          </div>
+          <span class="badge badge-green">أونلاين محلياً</span>
+        </div>
+
+        <div class="chat-box" id="chatBox"></div>
+
+        <div class="pill-row" style="margin-top:8px;">
+          <button class="cat-pill" onclick="askCoach('مشتت')">🚨 أنا مشتت</button>
+          <button class="cat-pill" onclick="askCoach('حفزني')">🔥 حفزني</button>
+          <button class="cat-pill" onclick="askCoach('اعمل ايه دلوقتي')">🎯 أعمل إيه؟</button>
+          <button class="cat-pill" onclick="askCoach('خطة الالماني')">🇩🇪 الألماني</button>
+          <button class="cat-pill" onclick="askCoach('امتى AI')">🤖 أبدأ AI إمتى؟</button>
+        </div>
+        <div class="input-row" style="margin-bottom:0;">
+          <input type="text" class="input" id="coachInput" placeholder="اكتبلي اللي مضايقك أو مشتتك..." />
+          <button class="btn btn-primary" id="btnSendCoach">ابعت</button>
+        </div>
+      </div>
+
+      <!-- 2028 Master Timeline -->
+      <div class="card">
+        <h2 class="sec-title">🗺️ خارطة طريق ألمانيا (2026 → 2028)</h2>
+        <p class="sec-sub">هدفك واضح وثابت: Ausbildung IT أو هندسة برمجيات في ألمانيا.</p>
+        <div class="tl-item">
+          <div class="tl-dot active"></div>
+          <strong>المرحلة 1 — التأسيس (الآن / شتاء 2026–2027)</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">ألماني A1 → A2 (ADA Akademie + Shadowing يومي) · إنهاء Python for Everybody · Git & GitHub · ضبط الجامعة بدون استنزاف.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <strong>المرحلة 2 — البناء العملي (2027)</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">ألماني A2 → B1 · إتقان Back-End (APIs + SQL) + أساسيات Front-End · بناء 2-3 مشاريع حقيقية على GitHub · فتح مسار AI Automation.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot"></div>
+          <strong>المرحلة 3 — الانطلاق والتقديم (نهاية 2027 – منتصف 2028)</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">ألماني B1/B2 · CV وAnschreiben بالألماني · شغل ريموت أو فريلانسر (Back-End / AI / Support) · التقديم على Ausbildung دفعة 2028.</div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-dot goal"></div>
+          <strong>المحطة الكبرى — ألمانيا سبتمبر 2028 🇩🇪</strong>
+          <div style="font-size:12px;color:var(--muted);margin-top:2px;">بدء Fachinformatiker für Anwendungsentwicklung / CS في إحدى قلاع الصناعة: VW · Audi · Škoda · Opel · Bosch · Siemens · Continental.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Bottom Navigation -->
+  <nav class="bottom-nav" aria-label="التنقل الرئيسي">
+    <button class="nav-btn active" data-tab="home"><span class="ico">🏎️</span><span>القيادة</span></button>
+    <button class="nav-btn" data-tab="tasks"><span class="ico">✅</span><span>مهامي</span></button>
+    <button class="nav-btn" data-tab="roadmap"><span class="ico">🧭</span><span>Coursera</span></button>
+    <button class="nav-btn" data-tab="german"><span class="ico">🇩🇪</span><span>ألماني</span></button>
+    <button class="nav-btn" data-tab="coach"><span class="ico">🤖</span><span>جيمي</span></button>
+  </nav>
+
+  <!-- ============ SOS DISTRACTION MODAL ============ -->
+  <div class="modal-bg" id="sosModal">
+    <div class="modal-sheet">
+      <div class="row-between">
+        <span class="badge badge-rs">🚨 بروتوكول الطوارئ ضد التشتت</span>
+        <button class="icon-btn" onclick="closeModal('sosModal')">✕</button>
+      </div>
+      <h2 style="font-size:19px;font-weight:900;margin:10px 0 4px;">قف دقيقة يا كيرو. خُد نَفَس!</h2>
+      <p style="font-size:12.5px;color:var(--muted);margin:0;">سيب الفون/التاب التانية دلوقتي. شهيق 4 ثواني… زفير 4 ثواني.</p>
+
+      <div class="breath-ring">تنفّس</div>
+
+      <div style="font-size:13px;font-weight:800;margin-bottom:6px;">إيه اللي شتتك دلوقتي؟</div>
+      <div class="pill-row" id="sosTriggers">
+        <button class="cat-pill" data-msg="فكرة جديدة طارت في دماغي">💡 فكرة جديدة</button>
+        <button class="cat-pill" data-msg="السوشيال ميديا سحبتني">📱 سوشيال ميديا</button>
+        <button class="cat-pill" data-msg="محتار بين كورسات Coursera">🧭 تشتت كورسات</button>
+        <button class="cat-pill" data-msg="زهقت من الألماني أو البرمجة">😴 ملل/تعب</button>
+        <button class="cat-pill" data-msg="قلقان من السفر و2028">😟 قلق/ضغط</button>
+      </div>
+
+      <div class="card card-glow" id="sosResponse" style="margin-top:8px;padding:12px;">
+        اختار السبب من فوق عشان أديك رد مباشر يرجّعك للطريق فوراً 👇
+      </div>
+
+      <div style="display:flex;gap:8px;">
+        <button class="btn btn-primary" style="flex:1;" onclick="closeModal('sosModal'); launchQuickFocus(10, 'كسر التشتت · 10 دقايق فقط');">⚡ ابدأ 10 دقايق دلوقتي</button>
+        <button class="btn btn-amber" onclick="closeModal('sosModal'); switchTab('tasks');">🅿️ اركن فكرة</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ SETTINGS / BACKUP MODAL ============ -->
+  <div class="modal-bg" id="settingsModal">
+    <div class="modal-sheet">
+      <div class="row-between">
+        <h2 style="font-size:17px;font-weight:900;margin:0;">⚙️ الإعدادات وحفظ بياناتك</h2>
+        <button class="icon-btn" onclick="closeModal('settingsModal')">✕</button>
+      </div>
+      <p style="font-size:12px;color:var(--muted);margin:6px 0 12px;">كل بياناتك محفوظة محلياً داخل هذا المتصفح فقط (بدون رفعها لأي سيرفر خارجي).</p>
+
+      <div class="card" style="padding:12px;">
+        <label style="font-size:12.5px;font-weight:700;display:block;margin-bottom:5px;">📅 تاريخ الهدف (بداية الـ Ausbildung في ألمانيا):</label>
+        <input type="date" class="input" id="targetDateInput" />
+      </div>
+
+      <div class="card" style="padding:12px;">
+        <div style="font-size:13px;font-weight:800;margin-bottom:6px;">💾 نسخة احتياطية (نقل بين الموبايل واللابتوب)</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button class="btn btn-primary btn-sm" id="btnExport">⬇️ تحميل Backup (JSON)</button>
+          <label class="btn btn-green btn-sm" style="cursor:pointer;">
+            ⬆️ استرجاع Backup
+            <input type="file" id="fileImport" accept=".json,application/json" style="display:none;" />
+          </label>
+        </div>
+      </div>
+
+      <div class="card" style="padding:12px;">
+        <div style="font-size:13px;font-weight:800;margin-bottom:6px;">📲 تثبيت كـ App على Chrome (Oppo A3)</div>
+        <div style="font-size:12px;color:var(--muted);line-height:1.6;">
+          1. تأكد إنك فاتح التطبيق على رابط <strong>https://</strong> في Google Chrome.<br />
+          2. اضغط علامة الثلاث نقاط <strong>⋮</strong> فوق.<br />
+          3. اختار <strong>الإضافة إلى الشاشة الرئيسية</strong> أو <strong>تثبيت التطبيق</strong>.
+        </div>
+      </div>
+
+      <button class="btn btn-danger btn-sm btn-block" id="btnResetAll">⚠️ إعادة ضبط المصنع للتطبيق</button>
+    </div>
+  </div>
+
+  <script>
+    // ============== DEFAULT STATE ==============
+    const STORAGE_KEY = 'wob_k2007_state_v2';
+
+    const FULLSTACK_STEPS = [
+      {
+        id: 'fs1',
+        num: 'الخطوة 1 · الأساس',
+        title: 'Python for Everybody (Coursera — Univ. of Michigan)',
+        desc: 'أكمل كورس د. تشارلز سيفيرانس بدون القفز لكورس تاني: متغيرات، شروط، حلقات، دوال، ملفات، ثم Data Structures وWeb Data.',
+        subs: ['Python Basics & Functions', 'Lists, Dicts & Strings', 'Working with APIs & JSON']
+      },
+      {
+        id: 'fs2',
+        num: 'الخطوة 2 · أدوات المهندس',
+        title: 'Git & GitHub + أساسيات Linux/Terminal',
+        desc: 'أي شركة زي VW أو Bosch أو Siemens لازم تشوف كودك مرتب على GitHub قبل ما تبص في السي في.',
+        subs: ['git init / add / commit / push', 'إنشاء README نظيف لمشاريعك', 'التعامل مع سطر الأوامر (CLI)']
+      },
+      {
+        id: 'fs3',
+        num: 'الخطوة 3 · قلب الـ Back-End',
+        title: 'Databases & SQL (Relational Data)',
+        desc: 'الـ Back-End يبدأ من البيانات. تعلّم تصميم الجداول والربط بينها والاستعلام السريع (PostgreSQL أو SQLite).',
+        subs: ['SELECT / JOIN / GROUP BY', 'تصميم جداول العلاقات (ERD)', 'ربط قاعدة البيانات بكود Python']
+      },
+      {
+        id: 'fs4',
+        num: 'الخطوة 4 · قلب الـ Back-End',
+        title: 'Back-End Core: REST APIs & Auth (قلب الـ Full-Stack)',
+        desc: 'ده جوهر شغلك كمطور Back-End جوه مسار الـ Full-Stack: تبني سيرفر حقيقي، Authentication، وتتعامل مع طلبات HTTP.',
+        subs: ['Flask أو FastAPI أو Django (اختار واحد بس!)', 'بناء CRUD API + Validation', 'Login/JWT + رفع مشروع على GitHub']
+      },
+      {
+        id: 'fs5',
+        num: 'الخطوة 5 · الواجهة (Front-End)',
+        title: 'Front-End Essentials (HTML · CSS · JS · React Basics)',
+        desc: 'يكفيك تتقن بناء واجهات نضيفة وتوصلها بالـ API اللي بنيته بإيدك في الخطوة 4.',
+        subs: ['HTML5 Semantic + Responsive CSS', 'JavaScript ES6 + fetch API', 'React Components & State']
+      },
+      {
+        id: 'fs6',
+        num: 'الخطوة 6 · التخرج وبورتفوليو ألمانيا',
+        title: 'Full-Stack Capstone Project + Deployment',
+        desc: 'مشروع واحد متكامل (Full-Stack) مرفوع أونلاين مع شرح بالإنجليزي والألماني في GitHub لتقديم Ausbildung 2028.',
+        subs: ['ربط Front-End بـ Back-End وقاعدة بيانات', 'نشر المشروع برابط HTTPS حي', 'تجهيز شرح المشروع للمقابلة الألمانية']
+      }
+    ];
+
+    const AI_STEPS = [
+      {
+        id: 'ai1',
+        num: 'AI · خطوة 1',
+        title: 'Python Automation & Webhooks',
+        desc: 'أتمتة المهام اليومية وربط السكريبتات مع الإيميلات والملفات وREST APIs.'
+      },
+      {
+        id: 'ai2',
+        num: 'AI · خطوة 2',
+        title: 'Workflow Automation (n8n / Make)',
+        desc: 'بناء أوتوميشن للشركات (مطلوب جداً للفريلانس وشركات الإمارات وألمانيا).'
+      },
+      {
+        id: 'ai3',
+        num: 'AI · خطوة 3',
+        title: 'LLM APIs & Practical AI Agents',
+        desc: 'دمج نماذج الذكاء الاصطناعي داخل Back-End حقيقي لبناء أدوات إنتاجية وخدمة عملاء ذكية.'
+      }
+    ];
+
+    const DE_HABITS_DEF = [
+      { id: 'dh1', text: '15–25 دقيقة مراجعة كلمات + أمثلة جمل (Anki أو نوت)' },
+      { id: 'dh2', text: '15 دقيقة Shadowing وتقليد نطق متحدث أصلي (DW أو Easy German)' },
+      { id: 'dh3', text: 'مذاكرة درس كورس ADA Akademie / قواعد اليوم' },
+      { id: 'dh4', text: 'نطق 5 جمل بصوت عالي عن يومك أو هدفك بالألماني' }
+    ];
+
+    const DE_VOCAB = [
+      { de: 'Fachinformatiker für Anwendungsentwicklung', ar: 'مبرمج تطبيقات (التدريب المهني Ausbildung)' },
+      { de: 'Ich lerne jeden Tag Deutsch und Python.', ar: 'بتعلم كل يوم ألماني وبايثون.' },
+      { de: 'Mein Ziel ist eine Ausbildung in Deutschland.', ar: 'هدفي تدريب مهني في ألمانيا.' },
+      { de: 'Ich möchte als Softwareentwickler arbeiten.', ar: 'نفسي أشتغل كمطور برمجيات.' },
+      { de: 'Fokus auf eine Aufgabe!', ar: 'تركيز على مهمة واحدة فقط!' },
+      { de: 'Richtig — sehr gut!', ar: 'صح — ممتاز جداً!' }
+    ];
+
+    const QUOTES = [
+      '«المشتت بيدوّر على الكورس الخامس، والمهندس اللي رايح فولفسبورج بيخلص خطوة واحدة النهاردة.»',
+      '«سنة 2028 بتتبني في 25 دقيقة النهاردة… مش في حماس ليلة واحدة!»',
+      '«Back-End قوي + ألماني B1/B2 = إنترفيو محترم في Bosch أو Audi أو VW.»',
+      '«أي فكرة جديدة وقت المذاكرة? اركنها في جراج الأفكار وكمّل.»',
+      '«الثبات الهادئ يكسب الاندفاع المشتت كل مرة.»'
+    ];
+
+    function defaultState() {
+      return {
+        targetDate: '2028-09-01',
+        streak: 1,
+        lastActiveDay: new Date().toISOString().slice(0, 10),
+        focusMins: 0,
+        tasks: [
+          { id: 't1', text: 'جلسة ألماني 25 د (مراجعة + Shadowing)', cat: 'ألماني', done: false },
+          { id: 't2', text: 'درس واحد من Python for Everybody مع تطبيق عملي', cat: 'برمجة', done: false },
+          { id: 't3', text: 'مراجعة محاضرة الجامعة (25 دقيقة بدون فون)', cat: 'جامعة', done: false }
+        ],
+        ideas: [
+          { id: 'i1', text: 'أبحث عن مسار AI Automation بعد ما أخلص Back-End Core', ts: 'مقترح' }
+        ],
+        completedSteps: [],
+        aiUnlockedManual: false,
+        antiDistract: true,
+        deLevel: 'A1',
+        deHabitsDone: [],
+        deHabitsDay: new Date().toISOString().slice(0, 10),
+        selectedTaskCat: 'ألماني',
+        quoteIdx: 0
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed);
+      } catch (e) {
+        return defaultState();
+      }
+    }
+
+    let state = loadState();
+
+    function checkDailyRollover() {
+      const today = new Date().toISOString().slice(0, 10);
+      if (state.deHabitsDay !== today) {
+        state.deHabitsDone = [];
+        state.deHabitsDay = today;
+      }
+      if (state.lastActiveDay !== today) {
+        const prev = new Date(state.lastActiveDay);
+        const now = new Date(today);
+        const diff = Math.round((now - prev) / 86400000);
+        if (diff === 1) state.streak += 1;
+        else if (diff > 1) state.streak = 1;
+        state.lastActiveDay = today;
+        state.quoteIdx = (state.quoteIdx + 1) % QUOTES.length;
+        saveState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {}
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 1900);
+    }
+
+    function esc(str) {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+      }[m]));
+    }
+
+    // ============== TABS & MODALS ==============
+    function switchTab(tabId) {
+      document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+      document.getElementById('view-' + tabId).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.classList.toggle('active', b.dataset.tab === tabId);
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    document.querySelectorAll('.nav-btn').forEach(b => {
+      b.addEventListener('click', () => switchTab(b.dataset.tab));
+    });
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    document.querySelectorAll('.modal-bg').forEach(bg => {
+      bg.addEventListener('click', (e) => { if (e.target === bg) bg.classList.remove('open'); });
+    });
+
+    document.getElementById('btnSOS').addEventListener('click', () => openModal('sosModal'));
+    document.getElementById('btnSettings').addEventListener('click', () => {
+      document.getElementById('targetDateInput').value = state.targetDate;
+      openModal('settingsModal');
+    });
+
+    // ============== HELPERS ==============
+    function getActiveStep() {
+      for (const s of FULLSTACK_STEPS) {
+        if (!state.completedSteps.includes(s.id)) return s;
+      }
+      return null;
+    }
+
+    function isAiUnlocked() {
+      return state.aiUnlockedManual || state.completedSteps.includes('fs4');
+    }
+
+    // ============== RENDER ALL ==============
+    function renderAll() {
+      // Streak & quote
+      document.getElementById('streakNum').textContent = state.streak;
+      document.getElementById('heroQuote').textContent = QUOTES[state.quoteIdx % QUOTES.length];
+      document.getElementById('germanLvlBadge').textContent = 'DE · ' + state.deLevel + '→B1';
+      document.getElementById('focusMinsTotal').textContent = state.focusMins;
+
+      // Countdown
+      const now = new Date();
+      const target = new Date(state.targetDate + 'T00:00:00');
+      const daysLeft = Math.max(0, Math.ceil((target - now) / 86400000));
+      document.getElementById('cdDays').textContent = daysLeft;
+
+      // Today %
+      const totalT = state.tasks.length;
+      const doneT = state.tasks.filter(t => t.done).length;
+      const pctT = totalT ? Math.round((doneT / totalT) * 100) : 0;
+      document.getElementById('todayPct').textContent = pctT + '%';
+
+      // Spotlight Active Step
+      const active = getActiveStep();
+      const spotTitle = document.getElementById('spotlightTitle');
+      const spotSub = document.getElementById('spotlightSub');
+      const btnCS = document.getElementById('btnCompleteSpot');
+      if (active) {
+        spotTitle.textContent = active.title;
+        spotSub.textContent = active.desc;
+        btnCS.style.display = 'inline-flex';
+        btnCS.onclick = () => toggleStep(active.id);
+      } else {
+        spotTitle.textContent = '🎉 خلصت مسار Full-Stack بالكامل!';
+        spotSub.textContent = 'جاهز دلوقتي لمسار AI Automation والتقديم على شركات ألمانيا 2028!';
+        btnCS.style.display = 'none';
+      }
+
+      renderTasks();
+      renderIdeas();
+      renderRoadmap();
+      renderGerman();
+    }
+
+    // ============== TASKS ==============
+    document.querySelectorAll('#taskCatPills .cat-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#taskCatPills .cat-pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        state.selectedTaskCat = p.dataset.cat;
+      });
+    });
+
+    function addTask(text, cat) {
+      const clean = (text || '').trim();
+      if (!clean) return;
+      state.tasks.unshift({ id: 't' + Date.now() + Math.random().toString(16).slice(2,5), text: clean, cat: cat || state.selectedTaskCat, done: false });
+      saveState();
+      renderAll();
+      showToast('تمت إضافة المهمة ✓');
+    }
+
+    document.getElementById('btnAddTask').addEventListener('click', () => {
+      const inp = document.getElementById('taskInput');
+      addTask(inp.value, state.selectedTaskCat);
+      inp.value = '';
+    });
+    document.getElementById('taskInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') { document.getElementById('btnAddTask').click(); }
+    });
+
+    document.getElementById('btnSeedToday').addEventListener('click', () => {
+      const act = getActiveStep();
+      const progTitle = act ? act.title.split('(')[0].trim() : 'AI Automation / مشروع GitHub';
+      state.tasks = [
+        { id: 't' + Date.now() + 'a', text: '25 د ألماني: كلمات + Shadowing نطق', cat: 'ألماني', done: false },
+        { id: 't' + Date.now() + 'b', text: '50 د برمجة على خطوتك الحالية: ' + progTitle, cat: 'برمجة', done: false },
+        { id: 't' + Date.now() + 'c', text: '25 د مذاكرة/مراجعة مادة جامعة (سريع ومحدد)', cat: 'جامعة', done: false }
+      ];
+      saveState(); renderAll(); showToast('جهزتلك أهم 3 مهام النهاردة ⚡');
+    });
+
+    document.getElementById('btnClearDone').addEventListener('click', () => {
+      state.tasks = state.tasks.filter(t => !t.done);
+      saveState(); renderAll();
+    });
+
+    function toggleTask(id) {
+      const t = state.tasks.find(x => x.id === id);
+      if (t) {
+        t.done = !t.done;
+        saveState(); renderAll();
+        if (t.done) showToast('عاش يا كيرو! خطوة أقرب لألمانيا 🇩🇪');
+      }
+    }
+    function deleteTask(id) {
+      state.tasks = state.tasks.filter(x => x.id !== id);
+      saveState(); renderAll();
+    }
+
+    function catBadgeClass(cat) {
+      if (cat === 'ألماني') return 'badge-blue';
+      if (cat === 'برمجة') return 'badge-green';
+      if (cat === 'جامعة') return 'badge-amber';
+      return 'badge-dim';
+    }
+
+    function renderTasks() {
+      const list = document.getElementById('tasksList');
+      const total = state.tasks.length;
+      const done = state.tasks.filter(t => t.done).length;
+      document.getElementById('tasksCounter').textContent = done + ' / ' + total;
+      document.getElementById('tasksBar').style.width = (total ? Math.round(done / total * 100) : 0) + '%';
+
+      if (!total) {
+        list.innerHTML = '<div style="text-align:center;color:var(--dim);font-size:13px;padding:16px;">مفيش مهام لسه. أضف أهم 3 بس عشان تركّز!</div>';
+        return;
+      }
+      list.innerHTML = state.tasks.map(t => `
+        <div class="task-item ${t.done ? 'done' : ''}">
+          <button class="chk ${t.done ? 'checked' : ''}" onclick="toggleTask('${t.id}')" aria-label="تحديد">${t.done ? '✓' : ''}</button>
+          <div class="task-body">
+            <div class="task-text">${esc(t.text)}</div>
+            <div class="task-meta">
+              <span class="badge ${catBadgeClass(t.cat)}">${esc(t.cat)}</span>
+            </div>
+          </div>
+          <button class="del-btn" onclick="deleteTask('${t.id}')" title="حذف">🗑️</button>
+        </div>
+      `).join('');
+    }
+
+    // ============== BRAIN DUMP IDEAS ==============
+    document.getElementById('btnAddIdea').addEventListener('click', () => {
+      const inp = document.getElementById('ideaInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      state.ideas.unshift({ id: 'i' + Date.now(), text: v, ts: new Date().toLocaleTimeString('ar-EG', { hour:'2-digit', minute:'2-digit' }) });
+      inp.value = '';
+      saveState(); renderAll();
+      showToast('اترَكنت الفكرة! ارجع لتركيزك الآن 🛡️');
+    });
+    document.getElementById('ideaInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btnAddIdea').click();
+    });
+    function deleteIdea(id) {
+      state.ideas = state.ideas.filter(i => i.id !== id);
+      saveState(); renderAll();
+    }
+    function promoteIdea(id) {
+      const idx = state.ideas.findIndex(i => i.id === id);
+      if (idx === -1) return;
+      const item = state.ideas[idx];
+      addTask(item.text, 'شخصي');
+      state.ideas.splice(idx, 1);
+      saveState(); renderAll();
+    }
+    function renderIdeas() {
+      const box = document.getElementById('ideasList');
+      if (!state.ideas.length) {
+        box.innerHTML = '<div style="font-size:12px;color:var(--dim);text-align:center;padding:8px;">دماغك رايقة والجراج فاضي 👍</div>';
+        return;
+      }
+      box.innerHTML = state.ideas.map(i => `
+        <div class="task-item" style="background:rgba(245,158,11,0.06);border-color:rgba(245,158,11,0.2);">
+          <div class="task-body">
+            <div class="task-text" style="font-size:13px;">${esc(i.text)}</div>
+            <div class="task-meta"><span>🅿️ اتركنت: ${esc(i.ts || '')}</span></div>
+          </div>
+          <button class="btn btn-sm" onclick="promoteIdea('${i.id}')" title="تحويل لمهمة">↗️ مهمة</button>
+          <button class="del-btn" onclick="deleteIdea('${i.id}')" title="حذف">✕</button>
+        </div>
+      `).join('');
+    }
+
+    // ============== COURSERA ROADMAPS ==============
+    document.getElementById('chkAntiDistract').addEventListener('change', (e) => {
+      state.antiDistract = e.target.checked;
+      saveState(); renderRoadmap();
+    });
+
+    document.getElementById('btnToggleAiLock').addEventListener('click', () => {
+      state.aiUnlockedManual = !state.aiUnlockedManual;
+      saveState(); renderRoadmap();
+      showToast(state.aiUnlockedManual ? 'اتفتح مؤقتاً — خليك مركز!' : 'تم قفل AI Automation لحماية تركيزك 🔒');
+    });
+
+    function toggleStep(id) {
+      const idx = state.completedSteps.indexOf(id);
+      if (idx === -1) {
+        state.completedSteps.push(id);
+        showToast('أحسنت! تم إتمام خطوة جديدة 🚀');
+      } else {
+        state.completedSteps.splice(idx, 1);
+      }
+      saveState(); renderAll();
+    }
+
+    function renderRoadmap() {
+      document.getElementById('chkAntiDistract').checked = state.antiDistract;
+      const doneFS = FULLSTACK_STEPS.filter(s => state.completedSteps.includes(s.id)).length;
+      const pct = Math.round((doneFS / FULLSTACK_STEPS.length) * 100);
+      document.getElementById('rmBar').style.width = pct + '%';
+      document.getElementById('rmProgressBadge').textContent = doneFS + ' / ' + FULLSTACK_STEPS.length + ' (' + pct + '%)';
+
+      const active = getActiveStep();
+      const activeId = active ? active.id : null;
+
+      document.getElementById('fullStackSteps').innerHTML = FULLSTACK_STEPS.map(s => {
+        const isDone = state.completedSteps.includes(s.id);
+        const isAct = s.id === activeId;
+        const isLocked = !isDone && !isAct && state.antiDistract;
+        const cls = isDone ? 'done-step' : (isAct ? 'active-step' : (isLocked ? 'locked-step' : ''));
+        const badge = isDone ? '<span class="badge badge-green">مكتملة ✓</span>' :
+                      isAct ? '<span class="badge badge-blue">🎯 نشطة الآن</span>' :
+                      (isLocked ? '<span class="badge badge-dim">🔒 لاحقاً</span>' : '<span class="badge badge-dim">قادمة</span>');
+        const showDetails = isAct || !state.antiDistract;
+        const isBackend = s.id === 'fs3' || s.id === 'fs4';
+        return `
+          <div class="step-card ${cls}">
+            <div class="step-head">
+              <div>
+                <div class="step-num">${s.num} ${isBackend ? '· BACK-END' : ''}</div>
+                <div class="step-title">${esc(s.title)}</div>
+              </div>
+              ${badge}
+            </div>
+            ${showDetails ? `
+              <p class="step-desc">${esc(s.desc)}</p>
+              <ul class="step-sub-list">${s.subs.map(sub => `<li>${esc(sub)}</li>`).join('')}</ul>
+              ${s.id === 'fs4' ? '<div class="backend-core">💡 <strong>مهم:</strong> مش محتاج كورس Back-End منفصل! إتمام الخطوة 3 + 4 هنا هو الـ Back-End كامل جوه الـ Full-Stack.</div>' : ''}
+              <div style="display:flex;gap:8px;margin-top:10px;">
+                <button class="btn ${isDone ? '' : 'btn-green'} btn-sm" onclick="toggleStep('${s.id}')">${isDone ? 'إلغاء الإتمام' : 'خلصت الخطوة دي ✓'}</button>
+                ${isAct ? `<button class="btn btn-primary btn-sm" onclick="focusStep('${s.id}')">⏱️ ركّز 25 د</button>` : ''}
+              </div>
+            ` : `<div style="font-size:11.5px;color:var(--dim);margin-top:4px;">مخفية مؤقتاً لحمايتك من التشتت — تفتح تلقائي لما تخلص اللي قبلها.</div>`}
+          </div>
+        `;
+      }).join('');
+
+      // AI Automation track
+      const unlocked = isAiUnlocked();
+      const lockBadge = document.getElementById('aiLockBadge');
+      const btnLock = document.getElementById('btnToggleAiLock');
+      const box = document.getElementById('aiStepsContainer');
+
+      if (unlocked) {
+        lockBadge.className = 'badge badge-green';
+        lockBadge.textContent = state.completedSteps.includes('fs4') ? 'مفتوح تلقائياً ✓' : 'مفتوح يدوياً';
+        btnLock.textContent = state.completedSteps.includes('fs4') ? '🎉 مبروك! جاهز لـ AI Automation' : '🔒 ارجع اقفله عشان ما أتشتتش';
+        btnLock.style.display = state.completedSteps.includes('fs4') ? 'none' : 'inline-flex';
+        box.innerHTML = AI_STEPS.map(a => {
+          const isDone = state.completedSteps.includes(a.id);
+          return `
+            <div class="step-card ${isDone ? 'done-step' : ''}">
+              <div class="step-head">
+                <div>
+                  <div class="step-num" style="color:var(--amber);">${a.num}</div>
+                  <div class="step-title">${esc(a.title)}</div>
+                </div>
+                <button class="btn ${isDone ? '' : 'btn-green'} btn-sm" onclick="toggleStep('${a.id}')">${isDone ? '✓ تم' : 'علّم تم'}</button>
+              </div>
+              <p class="step-desc">${esc(a.desc)}</p>
+            </div>
+          `;
+        }).join('');
+      } else {
+        lockBadge.className = 'badge badge-amber';
+        lockBadge.textContent = '🔒 مقفول للحماية';
+        btnLock.textContent = '🔓 فتح يدوي مؤقت (متأكد إني مش بتشتت)';
+        btnLock.style.display = 'inline-flex';
+        box.innerHTML = `<div class="step-card locked-step" style="text-align:center;padding:16px;">
+          <div style="font-size:22px;margin-bottom:4px;">🛡️🔒</div>
+          <div style="font-size:13px;font-weight:700;">3 مراحل AI Automation محفوظة هنا ومقفولة بأمان</div>
+          <div style="font-size:11.5px;color:var(--muted);margin-top:4px;">هتفتح أوتوماتيك بعد إتمام الخطوة 4 (Back-End Core) — ساعتها هتعمل AI Automation كمهندس فاهم APIs بجد!</div>
+        </div>`;
+      }
+    }
+
+    // ============== GERMAN HUB ==============
+    document.querySelectorAll('#deLevels .cat-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.deLevel = btn.dataset.lvl;
+        saveState(); renderAll();
+        showToast('مستواك الألماني اتحدد: ' + state.deLevel);
+      });
+    });
+    document.getElementById('btnResetDeHabits').addEventListener('click', () => {
+      state.deHabitsDone = [];
+      saveState(); renderGerman();
+      showToast('بداية يوم ألماني جديد 🇩🇪');
+    });
+
+    function toggleDeHabit(id) {
+      const idx = state.deHabitsDone.indexOf(id);
+      if (idx === -1) state.deHabitsDone.push(id);
+      else state.deHabitsDone.splice(idx, 1);
+      saveState(); renderGerman();
+    }
+
+    function speakDE(text) {
+      if (!('speechSynthesis' in window)) {
+        showToast('المتصفح مش بيدعم النطق الصوتي هنا');
+        return;
+      }
+      try {
+        window.speechSynthesis.cancel();
+        const u = new SpeechSynthesisUtterance(text);
+        u.lang = 'de-DE';
+        u.rate = 0.88;
+        window.speechSynthesis.speak(u);
+      } catch (e) {
+        showToast('تعذر تشغيل النطق');
+      }
+    }
+
+    function renderGerman() {
+      document.getElementById('deLevelPill').textContent = state.deLevel;
+      document.querySelectorAll('#deLevels .cat-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.lvl === state.deLevel);
+      });
+
+      const hList = document.getElementById('deHabitsList');
+      hList.innerHTML = DE_HABITS_DEF.map(h => {
+        const checked = state.deHabitsDone.includes(h.id);
+        return `
+          <div class="task-item ${checked ? 'done' : ''}">
+            <button class="chk ${checked ? 'checked' : ''}" onclick="toggleDeHabit('${h.id}')">${checked ? '✓' : ''}</button>
+            <div class="task-body"><div class="task-text" style="font-size:13px;">${esc(h.text)}</div></div>
+          </div>
+        `;
+      }).join('');
+
+      const cnt = state.deHabitsDone.length;
+      document.getElementById('deHabitsBar').style.width = Math.round(cnt / DE_HABITS_DEF.length * 100) + '%';
+      document.getElementById('deHabitsMeta').textContent = cnt + ' / ' + DE_HABITS_DEF.length + ' مهام اليوم';
+
+      document.getElementById('deVocabList').innerHTML = DE_VOCAB.map((v, idx) => `
+        <div class="german-word">
+          <div style="flex:1;min-width:0;">
+            <div class="de-text">${esc(v.de)}</div>
+            <div style="font-size:11.5px;color:var(--muted);margin-top:2px;">${esc(v.ar)}</div>
+          </div>
+          <button class="icon-btn" onclick="speakDE(DE_VOCAB[${idx}].de)" title="استمع">🔊</button>
+        </div>
+      `).join('');
+    }
+
+    // ============== TIMER (POMODORO) ==============
+    let timerSecs = 25 * 60;
+    let timerInitial = 25 * 60;
+    let timerInterval = null;
+    let timerRunning = false;
+
+    function fmtTime(s) {
+      const m = Math.floor(s / 60);
+      const r = s % 60;
+      return String(m).padStart(2, '0') + ':' + String(r).padStart(2, '0');
+    }
+
+    function playChime() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(523.25, ctx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(783.99, ctx.currentTime + 0.18);
+        gain.gain.setValueAtTime(0.18, ctx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(); osc.stop(ctx.currentTime + 0.62);
+      } catch (e) {}
+    }
+
+    function updateTimerUI() {
+      document.getElementById('timerDisplay').textContent = fmtTime(timerSecs);
+      document.getElementById('btnTimerToggle').textContent = timerRunning ? '⏸️ إيقاف مؤقت' : '▶️ ابدأ';
+      document.getElementById('miniTimerStatus').textContent = timerRunning ? 'شغّال 🔥' : 'جاهز';
+    }
+
+    function setTimerMode(mins, label) {
+      stopTimer();
+      timerInitial = mins * 60;
+      timerSecs = timerInitial;
+      document.getElementById('timerLabel').textContent = label;
+      document.querySelectorAll('#view-home .cat-pill').forEach(p => {
+        p.classList.toggle('active', p.textContent.includes(mins + ' '));
+      });
+      updateTimerUI();
+    }
+
+    function stopTimer() {
+      clearInterval(timerInterval);
+      timerInterval = null;
+      timerRunning = false;
+      updateTimerUI();
+    }
+
+    function startTimer() {
+      if (timerRunning) return;
+      timerRunning = true;
+      updateTimerUI();
+      timerInterval = setInterval(() => {
+        if (timerSecs > 0) {
+          timerSecs -= 1;
+          updateTimerUI();
+        } else {
+          stopTimer();
+          playChime();
+          const earned = Math.round(timerInitial / 60);
+          if (earned >= 10) {
+            state.focusMins += earned;
+            saveState();
+            renderAll();
+          }
+          showToast('🔥 خلصت الجلسة! + ' + earned + ' دقيقة تركيز');
+          timerSecs = timerInitial;
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    document.getElementById('btnTimerToggle').addEventListener('click', () => {
+      if (timerRunning) stopTimer(); else startTimer();
+    });
+    document.getElementById('btnTimerReset').addEventListener('click', () => {
+      stopTimer();
+      timerSecs = timerInitial;
+      updateTimerUI();
+    });
+
+    function launchQuickFocus(mins, label) {
+      switchTab('home');
+      setTimerMode(mins, label);
+      startTimer();
+      showToast('انطلق! ' + mins + ' دقيقة تركيز صافي 🚀');
+    }
+
+    function focusStep(stepId) {
+      const s = FULLSTACK_STEPS.find(x => x.id === stepId);
+      const label = s ? s.title.split('(')[0].trim() : 'برمجة — خطوتك الحالية';
+      launchQuickFocus(25, label);
+    }
+
+    // ============== SOS DISTRACTION MODAL ==============
+    const SOS_TIPS = {
+      'فكرة جديدة طارت في دماغي': 'الفكرة الحلوة مش هتطير! دوس «اركن فكرة»، اكتبها في سطر واحد في جراج الأفكار، وارجع فوراً لخطوتك. مخك كده بيرتاح وما بيضيعش ساعتين.',
+      'السوشيال ميديا سحبتني': 'اقفل التطبيق واقلب الموبايل على وشه بعيد عنك مترين. دوس «ابدأ 10 دقايق دلوقتي» — أصعب حاجة دايماً أول دقيقتين بس!',
+      'محتار بين كورسات Coursera': 'اسمعني: عندك مسار واحد نشط بس دلوقتي (Full-Stack والـ Back-End جواه). AI Automation مقفول عمداً لحد ما تخلص الخطوة 4. اقفل أي تبويب كورس تاني حالاً!',
+      'زهقت من الألماني أو البرمجة': 'طبيعي يا بطل! مش لازم تذاكر 3 ساعات. اعمل بس «10 دقايق» وارجع ارتاح. الاستمرارية اليومية البسيطة هي اللي بتوصّلك لـ VW وAudi.',
+      'قلقان من السفر و2028': 'القلق بيحب الفراغ والتشتت، وبيهرب أول ما تبدأ تنفّذ خطوة واحدة ملموسة. ركّز على مهمة النهاردة بس، وسيب 2028 تيجي خطوة بخطوة.'
+    };
+    document.querySelectorAll('#sosTriggers .cat-pill').forEach(p => {
+      p.addEventListener('click', () => {
+        document.querySelectorAll('#sosTriggers .cat-pill').forEach(x => x.classList.remove('active'));
+        p.classList.add('active');
+        const tip = SOS_TIPS[p.dataset.msg] || '';
+        const act = getActiveStep();
+        document.getElementById('sosResponse').innerHTML =
+          `<strong>💬 رد جيمي ليك حالاً:</strong><div style="margin-top:6px;font-size:13px;line-height:1.65;color:#E2E8F0;">${esc(tip)}</div>` +
+          (act ? `<div style="margin-top:8px;font-size:11.5px;color:var(--blue);">خطوتك الوحيدة الآن: <strong>${esc(act.title)}</strong></div>` : '');
+      });
+    });
+
+    // ============== SMART LOCAL COACH "GIMI" ==============
+    const chatBox = document.getElementById('chatBox');
+    function addChatMsg(role, text) {
+      const d = document.createElement('div');
+      d.className = 'msg ' + role;
+      d.textContent = text;
+      chatBox.appendChild(d);
+      chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    function coachReply(q) {
+      const low = q.toLowerCase();
+      const act = getActiveStep();
+      const openTasks = state.tasks.filter(t => !t.done);
+      const daysLeft = Math.max(0, Math.ceil((new Date(state.targetDate + 'T00:00:00') - new Date()) / 86400000));
+
+      if (low.includes('مشتت') || low.includes('تايه') || low.includes('تشتت') || low.includes('فكرة')) {
+        return `وقف ثواني يا كيرو! ده فخ عادي بيوقع فيه أي حد عنده طموح كبير.\n\nخطتك في 3 خطوات دلوقتي:\n1) أي فكرة جديدة اركنها في «جراج الأفكار».\n2) اقفل أي تبويب مش مهم.\n3) اشتغل 10 دقايق فقط على: ${openTasks[0] ? openTasks[0].text : (act ? act.title : 'مراجعة ألماني')}.\n\nلسه عندك ${state.ideas.length} فكرة مركونة بأمان، مش هتضيع منك.`;
+      }
+      if (low.includes('حفز') || low.includes('زهق') || low.includes('تعب') || low.includes('يأس')) {
+        return `فكّر نفسك باللوحة اللي فوق: WOB · K 2007 🔥\nباقي ${daysLeft} يوم على سبتمبر 2028.\n\nشركات زي Volkswagen وAudi وŠkoda وOpel وBosch وSiemens وContinental مش بتاخد اللي متحمس يوم واحد… بتاخد اللي بيعمل 25 دقيقة ألماني + 25 دقيقة برمجة حتى في الأيام اللي مش في المود.\n\nأنت عامل لحد دلوقتي ${state.focusMins} دقيقة تركيز و${state.streak} يوم ستريك. كمّل يا بطل! 🇩🇪`;
+      }
+      if (low.includes('ai') || low.includes('اوتو') || low.includes('automation')) {
+        return isAiUnlocked()
+          ? `مسار AI Automation مفتوح معاك دلوقتي! كمّل فيه خطوة خطوة بدون ما تفتح أكتر من كورس في نفس الوقت.`
+          : `متبدأش AI Automation دلوقتي عشان هيتشتتك!\nالسر: لما تخلّص الخطوة 4 في Full-Stack (Back-End Core: APIs & Auth)، هتفتح مسار AI Automation تلقائياً وتفهمه في نص الوقت كمهندس حقيقي.`;
+      }
+      if (low.includes('ألماني') || low.includes('الماني') || low.includes('german') || low.includes('نطق')) {
+        return `مستواك المسجل حالياً: ${state.deLevel}.\nروتين اليوم (بسيط وما يكسرش):\n• 20 د كلمات وجمل\n• 15 د Shadowing بصوت عالي (مهم جداً للنطق!)\n• مراجعة درس الكورس (ADA Akademie)\n\nإنجازك النهاردة: ${state.deHabitsDone.length}/${DE_HABITS_DEF.length}. افتح تاب «ألماني» وابدأ الآن 🇩🇪`;
+      }
+      if (low.includes('اعمل') || low.includes('دلوقتي') || low.includes('ابدا') || low.includes('ابدأ')) {
+        const nextTask = openTasks[0] ? openTasks[0].text : 'ضيف 3 مهام في تاب مهامي';
+        return `الخطوة الواحدة اللي هتعملها حالاً:\n🎯 المهمة: ${nextTask}\n💻 مسار Coursera النشط: ${act ? act.title : 'خلصت Full-Stack!'}\n\nارجع لتاب «القيادة» وشغّل مؤقت 25 دقيقة (أو 10 دقايق لو مكسّل). يلا!`;
+      }
+      return `فهمتك يا كيرو. خليك فاكر القاعدة: «خطوة واحدة في البرمجة + روتين يومي في الألماني + ركن أي فكرة جانبية».\n\n• الخطوة النشطة الآن: ${act ? act.title : 'مكتمل'}\n• مهام متبقية اليوم: ${openTasks.length}\n\nتحب تشغّل تايمر 10 دقايق نكسر بيه الكسل دلوقتي؟`;
+    }
+
+    function askCoach(preset) {
+      addChatMsg('user', preset);
+      setTimeout(() => addChatMsg('bot', coachReply(preset)), 220);
+    }
+    document.getElementById('btnSendCoach').addEventListener('click', () => {
+      const inp = document.getElementById('coachInput');
+      const v = inp.value.trim();
+      if (!v) return;
+      inp.value = '';
+      askCoach(v);
+    });
+    document.getElementById('coachInput').addEventListener('keydown', (e) => {
+      if (e.key === 'Enter') document.getElementById('btnSendCoach').click();
+    });
+
+    // ============== SETTINGS, BACKUP & RESET ==============
+    document.getElementById('targetDateInput').addEventListener('change', (e) => {
+      if (e.target.value) {
+        state.targetDate = e.target.value;
+        saveState(); renderAll();
+        showToast('تم تحديث تاريخ الهدف 📅');
+      }
+    });
+
+    document.getElementById('btnExport').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'wob-k2007-backup-' + new Date().toISOString().slice(0,10) + '.json';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('تم تحميل النسخة الاحتياطية 💾');
+    });
+
+    document.getElementById('fileImport').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const data = JSON.parse(r.result);
+          state = Object.assign(defaultState(), data);
+          saveState(); renderAll(); closeModal('settingsModal');
+          showToast('تم استرجاع بياناتك بنجاح ✓');
+        } catch (err) {
+          showToast('الملف مش صالح');
+        }
+      };
+      r.readAsText(f);
+      e.target.value = '';
+    });
+
+    document.getElementById('btnResetAll').addEventListener('click', () => {
+      if (!confirm('متأكد إنك عايز تمسح كل المهام والأفكار والتقدم وتبدأ من الأول؟')) return;
+      localStorage.removeItem(STORAGE_KEY);
+      state = defaultState();
+      saveState(); renderAll(); closeModal('settingsModal');
+      showToast('تمت إعادة الضبط');
+    });
+
+    // ============== PWA INSTALL & SERVICE WORKER ==============
+    let deferredPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBar').classList.add('show');
+    });
+    document.getElementById('btnInstall').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBar').classList.remove('show');
+    });
+
+    if ('serviceWorker' in navigator && location.protocol === 'https:') {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+
+    // ============== BOOT ==============
+    checkDailyRollover();
+    renderAll();
+    updateTimerUI();
+    addChatMsg('bot', 'أهلاً يا كيرو! أنا جيمي — متابع مهامك وخطوتك الحالية في Full-Stack والألماني.\n\nدوس أي زرار تحت أو احكيلي لو في حاجة مشتتاك دلوقتي 👇');
+  </script>
+</body>
+</html>
